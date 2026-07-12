@@ -1,22 +1,20 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+/// Mixin providing common UI feedback utilities.
 mixin UIToolMixin {
   void showMessage(
-      String message,
-      BuildContext context, {
-        Color color = Colors.red,
-        styleColor = Colors.white,
-        bool status = false,
-      }) {
+    String message,
+    BuildContext context, {
+    Color color = Colors.red,
+    Color styleColor = Colors.white,
+    bool status = false,
+  }) {
     final snackBar = SnackBar(
       content: SizedBox(
         child: Row(
           children: [
             Icon(Icons.check_circle, color: status ? Colors.green : styleColor),
-            SizedBox(width: 4),
+            const SizedBox(width: 4),
             Flexible(
               child: SizedBox(
                 width: 330,
@@ -24,8 +22,6 @@ mixin UIToolMixin {
                   message,
                   style: TextStyle(color: styleColor),
                   softWrap: true,
-                  // overflow: TextOverflow.ellipsis,
-                  // maxLines: 2,
                 ),
               ),
             ),
@@ -36,11 +32,11 @@ mixin UIToolMixin {
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
       margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).size.height - 120,
-          right: 20,
-          left: 20),
+        bottom: MediaQuery.of(context).size.height - 120,
+        right: 20,
+        left: 20,
+      ),
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
-
 }

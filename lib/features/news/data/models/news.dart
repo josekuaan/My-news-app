@@ -1,48 +1,50 @@
+/// Wraps the list of [News] articles returned by the Finnhub API.
+class NewsResponse {
+  final List<News> news;
 
-class NewsResponse{
-  List<News>? news;
-  NewsResponse.fromJson(Map<String,dynamic>json){
-    print(json);
-    news= List<News>.from(
-        json["news"].map((x) => News.fromJson(x)));
+  NewsResponse._({required this.news});
+
+  factory NewsResponse.fromJson(Map<String, dynamic> json) {
+    return NewsResponse._(
+      news: (json['news'] as List<dynamic>)
+          .map((item) => News.fromJson(item as Map<String, dynamic>))
+          .toList(),
+    );
   }
 }
+
+/// Represents a single news article.
 class News {
-  News(this.id,this.category,this.source, this.headline,this.summary,this.time,this.url, this.image);
+  final int? id;
+  final String? category;
+  final String? source;
+  final String? headline;
+  final String? summary;
+  final int? time;
+  final String? url;
+  final String? image;
 
-  String? headline;
-  String? summary;
-  String? category;
-  String? source;
-  String? url;
-  String? image;
-  int? time;
-  int? id;
-  News.fromJson(Map<String,dynamic>json){
-    if(json['headline']!=null){
-      headline=json['headline'];
-    }
-    if(json['summary']!=null){
-      summary=json['summary'];
-    }
-    if(json['category']!=null){
-      category=json['category'];
-    }
-    if(json['source']!=null){
-      source=json['source'];
-    }
-    if(json['datetime']!=null){
-      time=json['datetime'];
-    }
-    if(json['url']!=null){
-      url=json['url'];
-    }
-    if(json['image']!=null){
-      image=json['image'];
-    }
+  const News({
+    this.id,
+    this.category,
+    this.source,
+    this.headline,
+    this.summary,
+    this.time,
+    this.url,
+    this.image,
+  });
 
-    if(json['id']!=null){
-      id=json['id'];
-    }
+  factory News.fromJson(Map<String, dynamic> json) {
+    return News(
+      id: json['id'] as int?,
+      category: json['category'] as String?,
+      source: json['source'] as String?,
+      headline: json['headline'] as String?,
+      summary: json['summary'] as String?,
+      time: json['datetime'] as int?,
+      url: json['url'] as String?,
+      image: json['image'] as String?,
+    );
   }
 }

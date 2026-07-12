@@ -1,30 +1,29 @@
 import 'package:dartz/dartz.dart';
-import 'package:newsapp/features/news/data/models/news.dart';
 import 'package:dio/dio.dart';
-import 'package:newsapp/networks/network_error.dart';
+import 'package:newsapp/core/network/api_client.dart';
+import 'package:newsapp/core/network/network_error.dart';
+import 'package:newsapp/features/news/data/models/news.dart';
 
+/// Handles news-related API calls via the centralized [ApiClient].
 class NewsRepository {
-  final dio = Dio();
-  final String apiKey =
-      'crals9pr01qhk4bqotb0crals9pr01qhk4bqotbg'; // Replace with your API key
-  final String baseUrl = 'https://finnhub.io/api/v1';
+  final Dio _dio = ApiClient().dio;
 
-  Future<Either<String, NewsResponse>> getnews() async {
+  Future<Either<String, NewsResponse>> getNews() async {
     try {
-      var response =
-          await dio.get('$baseUrl/news?category=general&token=$apiKey');
+      final response = await _dio.get('/news', queryParameters: {
+        'category': 'general',
+      });
 
       if (response.statusCode == 200) {
-        NewsResponse newsResponse = NewsResponse.fromJson({'news':response.data});
+        final newsResponse =
+            NewsResponse.fromJson({'news': response.data});
         return Right(newsResponse);
       } else {
-        return Left(response.data['message']);
+        return Left(response.data['message'] as String? ??
+            'Failed to load news');
       }
-    } catch (e) {
-      print('NetworkError.fromDio(e)');
-      print(NetworkError.fromDio(e));
-      print('NetworkError.fromDio(e)');
-      var errorMessage=NetworkError.fromDio(e);
+    } on DioException catch (e) {
+      final errorMessage = NetworkError.fromDio(e);
       return Left(errorMessage.toString());
     }
   }
